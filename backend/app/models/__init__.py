@@ -1,4 +1,5 @@
 from app.db.base import Base
+from app.models.bug import Bug
 from app.models.project import Project
 from app.models.test_case import TestCase
 from app.models.test_run import TestRun
@@ -12,4 +13,5 @@ __all__ = [
     "TestCase",
     "TestRun",
     "TestRunResult",
+    "Bug",
 ]

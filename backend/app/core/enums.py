@@ -36,3 +36,22 @@ class TestRunResultStatus(str, Enum):
     BLOCKED = "BLOCKED"
     SKIPPED = "SKIPPED"
     NOT_RUN = "NOT_RUN"
+
+class BugPriority(str, Enum):
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+
+class BugSeverity(str, Enum):
+    TRIVIAL = "TRIVIAL"
+    MINOR = "MINOR"
+    MAJOR = "MAJOR"
+    CRITICAL = "CRITICAL"
+
+class BugStatus(str, Enum):
+    OPEN = "OPEN"
+    IN_PROGRESS = "IN_PROGRESS"
+    RESOLVED = "RESOLVED"
+    CLOSED = "CLOSED"
+    REOPENED = "REOPENED"
