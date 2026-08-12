@@ -7,3 +7,16 @@ class UserRole(str, Enum):
     QA = "QA"
     DEVELOPER = "DEVELOPER"
     VIEWER = "VIEWER"
+
+
+class TestCasePriority(str, Enum):
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+
+
+class TestCaseStatus(str, Enum):
+    DRAFT = "DRAFT"
+    ACTIVE = "ACTIVE"
+    DEPRECATED = "DEPRECATED"
