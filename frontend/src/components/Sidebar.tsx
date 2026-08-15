@@ -11,9 +11,9 @@ interface SidebarItem {
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { to: '/dashboard', label: 'Dashboard', enabled: true },
   { to: '/projects', label: 'Projects', enabled: true },
-  { to: '/test-cases', label: 'Test Cases', enabled: false },
-  { to: '/test-runs', label: 'Test Runs', enabled: false },
-  { to: '/bugs', label: 'Bugs', enabled: false },
+  { to: '/test-cases', label: 'Test Cases', enabled: true },
+  { to: '/test-runs', label: 'Test Runs', enabled: true },
+  { to: '/bugs', label: 'Bugs', enabled: true },
   { to: '/users', label: 'Users', enabled: false, adminOnly: true },
 ];
 
