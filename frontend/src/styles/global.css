@@ -1057,3 +1057,197 @@ button {
   font-size: 13px;
   background-color: var(--color-surface);
 }
+
+/* ---------- Users Toolbar ---------- */
+
+.users-toolbar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* ---------- User Form ---------- */
+
+.user-form-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  max-width: 560px;
+}
+
+/* ---------- User Role Badges ---------- */
+
+.user-role-admin {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.user-role-manager {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.user-role-qa {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.user-role-viewer {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+/* ---------- Dashboard Filter Bar ---------- */
+
+.dashboard-filter-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  max-width: 360px;
+}
+
+.dashboard-filter-bar .form-field {
+  flex: 1;
+}
+
+/* ---------- Dashboard Summary Cards ---------- */
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100px;
+}
+
+.dashboard-summary-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.dashboard-summary-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+/* ---------- Dashboard Statistics Sections ---------- */
+
+.dashboard-stats-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.dashboard-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: var(--color-text);
+}
+
+.dashboard-stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-stats-grid-vertical {
+  flex-direction: column;
+}
+
+.dashboard-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background-color: #f9fafb;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  min-width: 140px;
+  flex: 1;
+}
+
+.dashboard-stats-grid-vertical .dashboard-stat-item {
+  width: 100%;
+}
+
+.dashboard-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.dashboard-stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+/* ---------- Dashboard Bugs Grid ---------- */
+
+.dashboard-bugs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.dashboard-bugs-column {
+  background-color: #fafafa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.dashboard-bugs-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Responsive adjustments ---------- */
+
+@media (max-width: 768px) {
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .dashboard-summary-value {
+    font-size: 24px;
+  }
+
+  .dashboard-bugs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-stat-item {
+    min-width: 100px;
+  }
+}

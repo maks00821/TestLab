@@ -1,6 +1,7 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { RequireAuth } from '../auth/RequireAuth';
+import { RequireRole } from '../auth/RequireRole';
 import { LoginPage } from '../pages/LoginPage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { ProjectsPage } from '../pages/ProjectsPage';
@@ -15,6 +16,9 @@ import { TestRunDetailsPage } from '../pages/TestRunDetailsPage';
 import { BugsPage } from '../pages/BugsPage';
 import { BugFormPage } from '../pages/BugFormPage';
 import { BugDetailsPage } from '../pages/BugDetailsPage';
+import { UsersPage } from '../pages/UsersPage';
+import { UserFormPage } from '../pages/UserFormPage';
+import { UserDetailsPage } from '../pages/UserDetailsPage';
 
 export function AppRoutes() {
   return (
@@ -48,6 +52,40 @@ export function AppRoutes() {
         <Route path="/bugs/new" element={<BugFormPage />} />
         <Route path="/bugs/:id" element={<BugDetailsPage />} />
         <Route path="/bugs/:id/edit" element={<BugFormPage />} />
+
+        <Route
+          path="/users"
+          element={
+            <RequireRole roles={['ADMIN']}>
+              <UsersPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/users/new"
+          element={
+            <RequireRole roles={['ADMIN']}>
+              <UserFormPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/users/:id"
+          element={
+            <RequireRole roles={['ADMIN']}>
+              <UserDetailsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/users/:id/edit"
+          element={
+            <RequireRole roles={['ADMIN']}>
+              <UserFormPage />
+            </RequireRole>
+          }
+        />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

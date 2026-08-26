@@ -1,21 +1,11 @@
 import { apiClient } from './client';
 import { User } from '../types/auth';
-
-export interface UsersQuery {
-  page?: number;
-  page_size?: number;
-  search?: string;
-  role?: string;
-  is_active?: boolean;
-}
-
-export interface UserListResponse {
-  items: User[];
-  total: number;
-  page: number;
-  page_size: number;
-  pages: number;
-}
+import {
+  UserCreate,
+  UserListResponse,
+  UsersQuery,
+  UserUpdate,
+} from '../types/user';
 
 export const usersApi = {
   async list(params: UsersQuery = {}): Promise<UserListResponse> {
@@ -28,5 +18,19 @@ export const usersApi = {
   async getById(id: number): Promise<User> {
     const response = await apiClient.get<User>(`/users/${id}`);
     return response.data;
+  },
+
+  async create(payload: UserCreate): Promise<User> {
+    const response = await apiClient.post<User>('/users', payload);
+    return response.data;
+  },
+
+  async update(id: number, payload: UserUpdate): Promise<User> {
+    const response = await apiClient.patch<User>(`/users/${id}`, payload);
+    return response.data;
+  },
+
+  async delete(id: number): Promise<void> {
+    await apiClient.delete(`/users/${id}`);
   },
 };

@@ -14,7 +14,7 @@ const SIDEBAR_ITEMS: SidebarItem[] = [
   { to: '/test-cases', label: 'Test Cases', enabled: true },
   { to: '/test-runs', label: 'Test Runs', enabled: true },
   { to: '/bugs', label: 'Bugs', enabled: true },
-  { to: '/users', label: 'Users', enabled: false, adminOnly: true },
+  { to: '/users', label: 'Users', enabled: true, adminOnly: true },
 ];
 
 export function Sidebar() {
