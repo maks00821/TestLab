@@ -48,3 +48,19 @@ def test_logout(page):
     login_page.logout()
     expect(page).to_have_url(url)
     expect(page.get_by_role("button", name="Logout")).not_to_be_visible()
+
+def test_login_reload(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+    expect(page).to_have_url(url)
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    expect(page).to_have_url("http://localhost:5173/dashboard")
+    expect(page.get_by_role("button", name="Logout")).to_be_enabled()
+
+    page.reload()
+
+    expect(page).to_have_url("http://localhost:5173/dashboard")
+    expect(page.get_by_role("button", name="Logout")).to_be_enabled()
