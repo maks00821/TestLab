@@ -1,0 +1,71 @@
+from playwright.sync_api import expect
+from pages.login_page import LoginPage
+from pages.cases_page import PageTestCases
+
+def test_cases_page(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+    expect(page).to_have_url(url)
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    expect(page).to_have_url("http://localhost:5173/test-cases")
+    expect(page.get_by_role("heading", name="Test Cases")).to_be_visible()
+    expect(page.locator(".table-wrapper")).to_be_visible()
+
+def test_create_test_case(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+    expect(page).to_have_url(url)
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case()
+    expect(page.get_by_role("heading", name="TEST")).to_be_visible()
+
+def test_delete_test_case(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+    expect(page).to_have_url(url)
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case()
+
+    page.on("dialog", lambda dialog: dialog.accept())
+    page_test_cases.delete_test_case_button.click()
+
+    expect(page).to_have_url("http://localhost:5173/test-cases")
+    expect(page.get_by_role("heading", name="Test Cases")).to_be_visible()
+    expect(page.locator(".table-wrapper")).to_be_visible()
+
+def test_edit_test_case(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+    expect(page).to_have_url(url)
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case()
+    page_test_cases.edit_test_case_button.click()
+    expect(page.get_by_role("heading", name="Edit Test Case"))
+    page_test_cases.edit_test_case()
+    expect(page.get_by_role("heading", name="123")).to_be_visible()
+
+    page.on("dialog", lambda dialog: dialog.accept())
+    page_test_cases.delete_test_case_button.click()
+
+
+
