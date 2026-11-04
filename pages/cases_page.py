@@ -22,7 +22,7 @@ class PageTestCases:
         # Локаторы которые могут быть везде
         self.edit_test_case_button = page.get_by_role("button", name="Edit")
         self.delete_test_case_button = page.get_by_role("button", name="Delete")
-
+        self.back_button = page.get_by_role("button", name="Back to Test Cases")
         self.save_changes_button = page.get_by_role("button", name="Save Changes")
 
 
@@ -32,10 +32,10 @@ class PageTestCases:
         self.test_cases_button.click()
 
 
-    def create_test_case(self):
+    def create_test_case(self, name="TEST"):
         self.create_test_case_button.click()
         self.project_test_case.select_option("TEST (TEST)")
-        self.title_test_case.fill("TEST")
+        self.title_test_case.fill(name)
         self.priority_test_case.select_option("CRITICAL")
         self.status_test_case.select_option("ACTIVE")
         self.expected_result_test_case.fill("TEST")
