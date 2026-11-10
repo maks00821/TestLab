@@ -103,4 +103,63 @@ def test_create_test_case_empty_fields(page):
     expect(page.get_by_text("Project is required.")).to_be_visible()
     expect(page.get_by_text("Expected result is required")).to_be_visible()
 
+def test_filter_test_cases_by_project(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
 
+    test_case_name = f"UI Case filter {uuid.uuid4().hex[:6]}"
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case(test_case_name)
+    page_test_cases.back_button.click()
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_be_visible()
+    page_test_cases.projects.select_option('TEST')
+
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_contain_text("TEST")
+
+    expect(page.locator("tr").filter(has_text="UNTEST")).to_have_count(0)
+
+def test_filter_test_cases_by_status(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+
+    test_case_name = f"UI Case filter by status {uuid.uuid4().hex[:6]}"
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case(test_case_name)
+    page_test_cases.back_button.click()
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_be_visible()
+    page_test_cases.status.select_option("ACTIVE")
+
+
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_contain_text("ACTIVE")
+    expect(page.locator("tr").filter(has_text="DRAFT")).to_have_count(0)
+
+
+def test_filter_test_cases_by_priority(page):
+    url = "http://localhost:5173/login"
+    page.goto(url)
+
+    test_case_name = f"UI Case filter by status {uuid.uuid4().hex[:6]}"
+
+    login_page = LoginPage(page)
+    login_page.login("admin@testlab.com", "Admin123!")
+
+    page_test_cases = PageTestCases(page)
+    page_test_cases.go_to_test_cases()
+    page_test_cases.create_test_case(test_case_name)
+    page_test_cases.back_button.click()
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_be_visible()
+    page_test_cases.priority.select_option("CRITICAL")
+
+    expect(page.locator("tr").filter(has_text=test_case_name)).to_contain_text("CRITICAL")
+    expect(page.locator("tr").filter(has_text="HIGH")).to_have_count(0)
+#def test_pagination

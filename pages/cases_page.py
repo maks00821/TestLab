@@ -9,7 +9,7 @@ class PageTestCases:
         self.previous_button = page.get_by_role("button", name="Previous")
         self.next_button = page.get_by_role("button", name="Next")
         self.search_field = page.get_by_role("searchbox", name="Search")
-        self.projects = page.get_by_role("combobox", name="Projects")
+        self.projects = page.get_by_role("combobox", name="Project")
         self.status = page.get_by_role("combobox", name="Status")
         self.priority = page.get_by_role("combobox", name="Priority")
         # локаторы для страницы создания проектов
